@@ -33,27 +33,27 @@ const itemVariants = {
 // Helper function to get color based on skill category
 const getSkillBarColor = (category) => {
   const categoryColors = {
-    "Languages": "from-primary-500 to-primary-400",
-    "Frontend": "from-water to-blue-400",
-    "Backend": "from-earth to-green-400",
-    "Databases": "from-fire to-orange-400",
-    "DevOps & Tools": "from-secondary-500 to-purple-400",
-    "Web3 & Blockchain": "from-secondary-500 to-purple-400",
+    "Languages": "from-gold to-goldHi",
+    "Frontend": "from-water to-teal",
+    "Backend": "from-earth to-green",
+    "Databases": "from-ember to-ember2",
+    "DevOps & Tools": "from-teal to-green",
+    "Web3 & Blockchain": "from-gold to-teal",
   };
 
-  return categoryColors[category] || "from-primary-500 to-blue-400";
+  return categoryColors[category] || "from-gold to-teal";
 };
 
 const SkillItem = ({ skill, idx }) => (
   <div key={idx} className="skill-item">
     <div className="flex justify-between items-center mb-2">
       <div className="flex items-center gap-2">
-        <span className="text-primary-400">{skill.icon}</span>
-        <span className="text-white font-medium">{skill.name}</span>
+        <span className="text-gold">{skill.icon}</span>
+        <span className="text-bone font-medium font-body">{skill.name}</span>
       </div>
-      <span className="text-primary-400 text-sm font-semibold">{skill.level}%</span>
+      <span className="text-gold text-sm font-semibold font-mono">{skill.level}%</span>
     </div>
-    <div className="h-2 bg-[rgba(30,40,60,0.8)] rounded-full overflow-hidden">
+    <div className="h-2 bg-surface rounded-full overflow-hidden">
       <motion.div
         initial={{ width: 0 }}
         animate={{ width: `${skill.level}%` }}
@@ -68,7 +68,7 @@ const SkillsSection = () => {
   const skillCategories = [
     {
       title: "Languages",
-      icon: <FaCode className="text-primary-500 w-6 h-6" />,
+      icon: <FaCode className="text-gold w-6 h-6" />,
       skills: [
         { name: "Go", icon: <FaTerminal className="w-4 h-4" />, level: 90 },
         { name: "Rust", icon: <DiRust className="w-4 h-4" />, level: 75 },
@@ -110,7 +110,7 @@ const SkillsSection = () => {
     },
     {
       title: "DevOps & Tools",
-      icon: <FaTools className="text-secondary-500 w-6 h-6" />,
+      icon: <FaTools className="text-teal w-6 h-6" />,
       skills: [
         { name: "Docker", icon: <FaDocker className="w-4 h-4" />, level: 85 },
         { name: "Kubernetes", icon: <FaShip className="w-4 h-4" />, level: 75 },
@@ -140,23 +140,23 @@ const SkillsSection = () => {
   }));
 
   return (
-    <section id="skills" className="py-20 bg-gradient-to-b from-transparent to-[rgba(15,23,42,0.3)]">
+    <section id="skills" className="py-20 bg-gradient-to-b from-transparent to-surface/30">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <motion.h2 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-4xl font-bold text-white mb-3 relative inline-block"
+            className="text-4xl font-display font-bold gradient-text mb-3 relative inline-block"
           >
             Technical Skills
-            <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-primary-500 rounded-full"></span>
+            <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gold rounded-full"></span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-gray-300 text-lg max-w-2xl mx-auto mt-6"
+            className="text-muted text-lg max-w-2xl mx-auto mt-6 font-body"
           >
             My technical toolkit and expertise across various technologies
           </motion.p>
@@ -173,12 +173,12 @@ const SkillsSection = () => {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="bg-[rgba(15,23,42,0.6)] backdrop-blur-sm p-6 rounded-xl border border-[rgba(120,120,180,0.2)]
-                shadow-lg hover:shadow-blue-500/10 transition-all duration-300"
+              className="bg-card backdrop-blur-sm p-6 rounded-xl border border-border
+                shadow-lg hover:shadow-gold/10 transition-all duration-300"
             >
               <div className="flex items-center gap-3 mb-6">
                 {category.icon}
-                <h3 className="text-xl font-semibold text-white">{category.title}</h3>
+                <h3 className="text-xl font-semibold text-bone font-mono">{category.title}</h3>
               </div>
               
               <div className="space-y-5">

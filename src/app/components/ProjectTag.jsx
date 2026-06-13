@@ -9,28 +9,28 @@ const ProjectTag = ({ name, onClick, isSelected, color = "primary" }) => {
     // Different color schemes based on the color prop
     const colorSchemes = {
       primary: {
-        selected: "text-white border-primary-500 bg-primary-500/10",
-        unselected: "text-[#ADB7BE] border-slate-600 hover:border-primary-400 hover:text-primary-400"
+        selected: "text-bone border-gold bg-gold/10",
+        unselected: "text-muted border-border hover:border-gold hover:text-gold"
       },
       secondary: {
-        selected: "text-white border-secondary-500 bg-secondary-500/10",
-        unselected: "text-[#ADB7BE] border-slate-600 hover:border-secondary-400 hover:text-secondary-400"
+        selected: "text-bone border-teal bg-teal/10",
+        unselected: "text-muted border-border hover:border-teal hover:text-teal"
       },
       earth: {
-        selected: "text-white border-earth bg-earth/10",
-        unselected: "text-[#ADB7BE] border-slate-600 hover:border-earth hover:text-earth"
+        selected: "text-bone border-earth bg-earth/10",
+        unselected: "text-muted border-border hover:border-earth hover:text-earth"
       },
       water: {
-        selected: "text-white border-water bg-water/10",
-        unselected: "text-[#ADB7BE] border-slate-600 hover:border-water hover:text-water"
+        selected: "text-bone border-water bg-water/10",
+        unselected: "text-muted border-border hover:border-water hover:text-water"
       },
       fire: {
-        selected: "text-white border-fire bg-fire/10",
-        unselected: "text-[#ADB7BE] border-slate-600 hover:border-fire hover:text-fire"
+        selected: "text-bone border-fire bg-fire/10",
+        unselected: "text-muted border-border hover:border-fire hover:text-fire"
       },
       air: {
-        selected: "text-white border-air bg-air/10",
-        unselected: "text-[#ADB7BE] border-slate-600 hover:border-air hover:text-air"
+        selected: "text-bone border-air bg-air/10",
+        unselected: "text-muted border-border hover:border-air hover:text-air"
       }
     };
     

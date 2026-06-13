@@ -60,19 +60,19 @@ const EmailSection = () => {
       id="contact"
       className="grid md:grid-cols-2 my-12 md:my-12 py-24 gap-4 relative"
     >
-      <div className="bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-900 to-transparent rounded-full h-80 w-80 z-0 blur-lg absolute top-3/4 -left-4 transform -translate-x-1/2 -translate-1/2"></div>
+      <div className="bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gold/20 to-transparent rounded-full h-80 w-80 z-0 blur-lg absolute top-3/4 -left-4 transform -translate-x-1/2 -translate-1/2"></div>
       <div className="z-10">
-        <h5 className="text-xl font-bold text-white my-2">
+        <h5 className="text-xl font-display font-bold gradient-text my-2">
           Let&apos;s Connect
         </h5>
-        <p className="text-[#ADB7BE] mb-4 max-w-md">
+        <p className="text-muted mb-4 max-w-md font-body">
           I&apos;m currently looking for new opportunities, my inbox is always
           open. Whether you have a question or just want to say hi, I&apos;ll
           try my best to get back to you!
         </p>
         
-        <div className="flex items-center space-x-2 text-[#ADB7BE] mb-4">
-          <FaEnvelope className="text-primary-500" />
+        <div className="flex items-center space-x-2 text-muted mb-4 font-body">
+          <FaEnvelope className="text-gold" />
           <span>ouma.godwin10@gmail.com</span>
         </div>
         
@@ -87,14 +87,14 @@ const EmailSection = () => {
       </div>
       <div>
         {emailSubmitted ? (
-          <div className="bg-[rgba(15,23,42,0.6)] backdrop-blur-sm p-6 rounded-xl border border-[rgba(120,120,180,0.2)] text-center">
-            <h3 className="text-xl font-semibold text-green-500 mb-2">Thank You!</h3>
-            <p className="text-white mb-4">
+          <div className="bg-card backdrop-blur-sm p-6 rounded-xl border border-border text-center">
+            <h3 className="text-xl font-semibold font-display text-green mb-2">Thank You!</h3>
+            <p className="text-bone mb-4 font-body">
               Your message has been sent successfully. I&apos;ll get back to you soon!
             </p>
             <button 
               onClick={() => setEmailSubmitted(false)}
-              className="bg-primary-500 hover:bg-primary-600 text-white font-medium py-2 px-4 rounded-lg"
+              className="bg-gradient-to-br from-ember to-ember2 hover:shadow-lg hover:shadow-ember/30 text-white font-body font-medium py-2 px-4 rounded-lg transition-all duration-280"
             >
               Send Another Message
             </button>
@@ -104,7 +104,7 @@ const EmailSection = () => {
             <div className="mb-6">
               <label
                 htmlFor="email"
-                className="text-white block mb-2 text-sm font-medium"
+                className="text-bone block mb-2 text-sm font-medium font-body"
               >
                 Your email
               </label>
@@ -113,14 +113,14 @@ const EmailSection = () => {
                 type="email"
                 id="email"
                 required
-                className="bg-[#18191E] border border-[#33353F] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
+                className="bg-surface border border-border placeholder-muted text-bone text-sm rounded-lg block w-full p-2.5 focus:ring-2 focus:ring-gold focus:border-gold transition-all duration-220 font-body"
                 placeholder="your.email@example.com"
               />
             </div>
             <div className="mb-6">
               <label
                 htmlFor="subject"
-                className="text-white block text-sm mb-2 font-medium"
+                className="text-bone block text-sm mb-2 font-medium font-body"
               >
                 Subject
               </label>
@@ -129,14 +129,14 @@ const EmailSection = () => {
                 type="text"
                 id="subject"
                 required
-                className="bg-[#18191E] border border-[#33353F] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
+                className="bg-surface border border-border placeholder-muted text-bone text-sm rounded-lg block w-full p-2.5 focus:ring-2 focus:ring-gold focus:border-gold transition-all duration-220 font-body"
                 placeholder="Just saying hi"
               />
             </div>
             <div className="mb-6">
               <label
                 htmlFor="message"
-                className="text-white block text-sm mb-2 font-medium"
+                className="text-bone block text-sm mb-2 font-medium font-body"
               >
                 Message
               </label>
@@ -145,7 +145,7 @@ const EmailSection = () => {
                 id="message"
                 required
                 rows="4"
-                className="bg-[#18191E] border border-[#33353F] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
+                className="bg-surface border border-border placeholder-muted text-bone text-sm rounded-lg block w-full p-2.5 focus:ring-2 focus:ring-gold focus:border-gold transition-all duration-220 font-body"
                 placeholder="Let&apos;s talk about..."
               />
             </div>
@@ -155,7 +155,7 @@ const EmailSection = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`bg-primary-500 hover:bg-primary-600 text-white font-medium py-2.5 px-5 rounded-lg w-full transition-all duration-300 ${
+              className={`bg-gradient-to-br from-ember to-ember2 hover:shadow-lg hover:shadow-ember/30 text-white font-body font-bold py-2.5 px-5 rounded-lg w-full transition-all duration-280 ${
                 isSubmitting ? "opacity-70 cursor-not-allowed" : ""
               }`}
             >

@@ -77,7 +77,7 @@ const BlogCard = ({ blog }) => {
       case 'water': return "border-water";
       case 'fire': return "border-fire";
       case 'air': return "border-air";
-      default: return "border-primary-500";
+      default: return "border-teal";
     }
   };
 
@@ -87,7 +87,7 @@ const BlogCard = ({ blog }) => {
       case 'water': return "group-hover:bg-water/10";
       case 'fire': return "group-hover:bg-fire/10";
       case 'air': return "group-hover:bg-air/10";
-      default: return "group-hover:bg-primary-500/10";
+      default: return "group-hover:bg-teal/10";
     }
   };
 
@@ -102,7 +102,7 @@ const BlogCard = ({ blog }) => {
         href={blog.url} 
         target="_blank" 
         rel="noopener noreferrer"
-        className={`block h-full p-4 rounded-lg border ${getElementBorder(blog.element)} bg-[rgba(15,23,42,0.6)] backdrop-blur-sm hover:bg-[rgba(28,35,58,0.6)] transition-all duration-300`}
+        className={`block h-full p-4 rounded-lg border ${getElementBorder(blog.element)} bg-card backdrop-blur-sm hover:bg-surface transition-all duration-280 ease-[cubic-bezier(0.4,0,0.2,1)]`}
       >
         <div className="flex flex-col h-full">
           <div className="mb-2">
@@ -110,23 +110,23 @@ const BlogCard = ({ blog }) => {
               {blog.tags.map((tag, index) => (
                 <span 
                   key={index} 
-                  className={`px-1.5 py-0.5 text-xs rounded ${getElementBg(blog.element)} text-gray-300 transition-colors duration-300`}
+                  className={`px-1.5 py-0.5 text-xs rounded ${getElementBg(blog.element)} text-muted transition-colors duration-280 font-mono`}
                 >
                   {tag}
                 </span>
               ))}
             </div>
-            <h3 className="text-lg font-bold mb-1 text-white group-hover:text-gray-200 line-clamp-1">{blog.title}</h3>
-            <p className="text-gray-300 text-sm mb-3 line-clamp-2">{blog.description}</p>
+            <h3 className="text-lg font-bold font-body mb-1 text-bone group-hover:text-goldHi line-clamp-1 transition-colors duration-220">{blog.title}</h3>
+            <p className="text-muted text-sm mb-3 line-clamp-2 font-body">{blog.description}</p>
           </div>
           <div className="mt-auto">
-            <div className="flex justify-between items-center text-xs text-gray-400">
+            <div className="flex justify-between items-center text-xs text-muted font-mono">
               <span>{blog.date}</span>
               <span>{blog.readTime}</span>
             </div>
-            <div className="mt-2 flex items-center text-gray-400 group-hover:text-white transition-colors duration-300 text-sm">
+            <div className="mt-2 flex items-center text-muted group-hover:text-teal transition-colors duration-280 text-sm font-body">
               <span className="mr-1">Read Article</span>
-              <HiArrowRight className="w-3 h-3 transform group-hover:translate-x-1 transition-transform duration-300" />
+              <HiArrowRight className="w-3 h-3 transform group-hover:translate-x-1 transition-transform duration-280" />
             </div>
           </div>
         </div>
@@ -149,8 +149,8 @@ const BlogsSection = () => {
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
           <div>
-            <h2 className="text-3xl font-bold text-white mb-2">My Blog</h2>
-            <p className="text-gray-300 text-sm max-w-2xl">
+            <h2 className="text-3xl font-display font-bold gradient-text mb-2">My Blog</h2>
+            <p className="text-muted text-sm max-w-2xl font-body">
               I write about web development, blockchain technology, and software engineering best practices. 
               Check out my latest articles and thoughts.
             </p>
@@ -160,10 +160,10 @@ const BlogsSection = () => {
             href="https://dev.to/ouma_ouma"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 md:mt-0 group flex items-center text-gray-400 hover:text-white transition-colors duration-300 text-sm"
+            className="mt-4 md:mt-0 group flex items-center text-muted hover:text-gold transition-colors duration-280 text-sm font-body"
           >
             <span className="mr-1">View all posts</span>
-            <HiArrowRight className="w-3 h-3 transform group-hover:translate-x-1 transition-transform duration-300" />
+            <HiArrowRight className="w-3 h-3 transform group-hover:translate-x-1 transition-transform duration-280" />
           </Link>
         </div>
 
@@ -179,7 +179,7 @@ const BlogsSection = () => {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={handleShowMore}
-              className="px-4 py-2 text-sm rounded-lg bg-[rgba(28,35,58,0.6)] text-white hover:bg-[rgba(35,45,70,0.6)] transition-colors duration-300"
+              className="px-4 py-2 text-sm rounded-lg bg-surface text-bone hover:bg-card transition-colors duration-280 font-body"
             >
               Show More Articles
             </motion.button>
