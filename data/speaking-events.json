@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1720000000001,
+    "title": "Google I/O Extended Hackathon 2024",
+    "role": "Participant",
+    "topic": "Annual conference uniting Go enthusiasts for innovation, collaboration, and ecosystem progress across Africa.",
+    "date": "October 2024",
+    "location": "Lakhub, Kisumu",
+    "coverImage": "/images/events/hackathone.jpeg",
+    "description": "Participated in the Google I/O Extended Hackathon 2024, building solutions with Google technologies. The event brought together developers from across the region for a weekend of innovation and collaboration."
+  },
+  {
+    "id": 1720000000002,
+    "title": "Google Developer Groups (GDG) 2024",
+    "role": "Participant",
+    "topic": "Build with AI",
+    "date": "June 2023",
+    "location": "UON, Kisumu",
+    "coverImage": "/images/events/gdg-kisumu.jpeg",
+    "description": "Attended the GDG Kisumu Build with AI event, exploring the latest AI tools and frameworks from Google. Great opportunity to connect with fellow developers and learn about practical AI applications."
+  },
+  {
+    "id": 1720000000003,
+    "title": "Kisumu Gophers 2024",
+    "role": "Contributor",
+    "topic": "API's",
+    "date": "November 2024",
+    "location": "Lakehub, Kisumu",
+    "coverImage": "/images/events/gophers-meetup.jpeg",
+    "description": "Contributed to the Kisumu Gophers meetup focusing on API development in Go. Shared insights on building robust REST APIs and best practices for Go backend development."
+  },
+  {
+    "id": 1720000000004,
+    "title": "Kenya National Artificial Intelligence Strategy Townhall",
+    "role": "Group Session Moderator",
+    "topic": "A public participation event to assist in the development of Kenya's National Artificial Intelligence (AI) Strategy",
+    "date": "May 2024",
+    "location": "Lakehub, Kisumu",
+    "coverImage": "/images/events/ai-townhall.jpeg",
+    "description": "Served as a Group Session Moderator for the Kenya National AI Strategy Townhall. Facilitated discussions on AI policy, ethics, and implementation strategies for Kenya's digital future."
+  },
+  {
+    "title": "KBCC",
+    "description": "Kenya Crypto and blockchain CONFRECNCE",
+    "year": "2025",
+    "id": 1781334718194
+  }
+]
