@@ -4,76 +4,89 @@ import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import SocialLinks from "./SocialLinks";
+import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+
+const AdinkraGlyph = ({ size = 60, opacity = 0.08, color = "#D4A017" }) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ opacity }}>
+    <circle cx="20" cy="20" r="18" stroke={color} strokeWidth="1.5" fill="none"/>
+    <path d="M20 4 C28 10 36 16 36 24 C36 32 28 36 20 36 C12 36 4 32 4 24 C4 16 12 10 20 4Z" stroke={color} strokeWidth="1" fill="none"/>
+    <circle cx="20" cy="20" r="6" stroke={color} strokeWidth="1.5" fill="none"/>
+    <line x1="20" y1="2" x2="20" y2="38" stroke={color} strokeWidth="1"/>
+    <line x1="2" y1="20" x2="38" y2="20" stroke={color} strokeWidth="1"/>
+  </svg>
+);
 
 const HeroSection = () => {
-  // Simplified animated elements for background
-  const Elements = () => {
-    // Fixed positions and sizes to prevent hydration mismatch
-    const elementStyles = [
-      { width: "100px", height: "94px", top: "70%", left: "24%" },
-      { width: "130px", height: "182px", top: "66%", left: "80%" },
-      { width: "70px", height: "155px", top: "14%", left: "98%" },
-      { width: "87px", height: "61px", top: "99%", left: "85%" }
-    ];
+  const glyphPositions = [
+    { size: 70, top: "8%", left: "4%", opacity: 0.06, color: "#D4A017" },
+    { size: 45, top: "15%", left: "22%", opacity: 0.05, color: "#0ABFA3" },
+    { size: 85, top: "55%", left: "8%", opacity: 0.08, color: "#E8521A" },
+    { size: 55, top: "20%", right: "5%", opacity: 0.06, color: "#D4A017" },
+    { size: 65, top: "65%", right: "10%", opacity: 0.07, color: "#0ABFA3" },
+    { size: 40, top: "80%", left: "45%", opacity: 0.05, color: "#E8521A" },
+  ];
 
-    // Fixed animation values
-    const animationValues = [
-      { x: [0, 5], y: [0, 8], duration: 15 },
-      { x: [0, -7], y: [0, 5], duration: 18 },
-      { x: [0, 10], y: [0, -6], duration: 12 },
-      { x: [0, -5], y: [0, -8], duration: 20 }
-    ];
-
-    return (
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(4)].map((_, i) => (
-          <motion.div
-            key={i}
-            className={`absolute rounded-full ${
-              i % 4 === 0 ? 'bg-primary-500/10' :
-                i % 4 === 1 ? 'bg-secondary-500/10' :
-                  i % 4 === 2 ? 'bg-water/10' :
-              'bg-fire/10'
-            }`}
-            style={{
-              width: elementStyles[i].width,
-              height: elementStyles[i].height,
-              top: elementStyles[i].top,
-              left: elementStyles[i].left,
-              zIndex: -1
-            }}
-            animate={{
-              x: animationValues[i].x,
-              y: animationValues[i].y,
-            }}
-            transition={{
-              repeat: Infinity,
-              repeatType: "reverse",
-              duration: animationValues[i].duration,
-            }}
-          />
-        ))}
-      </div>
-    );
-  };
+  const identityTags = ["Dev", "Web3", "Writer", "Activist", "Founder", "Photographer", "Builder"];
+  
+  const stats = [
+    { value: "50+", label: "Projects" },
+    { value: "5+", label: "Years" },
+    { value: "8", label: "Communities" },
+  ];
 
   return (
-    <section className="relative flex flex-col justify-center min-h-screen">
-      <Elements />
+    <section className="relative w-full">
+      {/* Adinkra Background Glyphs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {glyphPositions.map((glyph, i) => (
+          <motion.div
+            key={i}
+            className="absolute"
+            style={{ top: glyph.top, left: glyph.left, right: glyph.right }}
+            animate={{ y: [0, -6, 0] }}
+            transition={{ repeat: Infinity, duration: 8 + i * 2, ease: "easeInOut" }}
+          >
+            <AdinkraGlyph size={glyph.size} opacity={glyph.opacity} color={glyph.color} />
+          </motion.div>
+        ))}
+      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        {/* Left side - Text content */}
-        <div className="col-span-1 lg:col-span-7 text-center lg:text-left">
-          <h1 className="text-white mb-4 text-3xl sm:text-4xl lg:text-6xl lg:leading-tight font-extrabold">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-secondary-500">
-              Hello, I&apos;m{" "}
-            </span>
-            <br />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+        {/* Left Column - 60% */}
+        <div className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+          {/* Eyebrow */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center justify-center lg:justify-start gap-2 mb-4"
+          >
+            <div className="w-6 h-0.5 bg-gradient-to-r from-gold to-teal" />
+            <span className="font-mono text-[11px] tracking-widest text-teal uppercase">Nairobi, Kenya · he/him</span>
+            <div className="w-6 h-0.5 bg-gradient-to-r from-teal to-gold" />
+          </motion.div>
+
+          {/* Hero Name */}
+          <motion.h1 
+            className="font-display font-black mb-6 leading-[0.95]"
+            style={{ fontSize: "clamp(40px, 7vw, 80px)" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <span className="gradient-text block">Ouma</span>
+            <span className="gradient-text block">Godwin</span>
+          </motion.h1>
+
+          {/* Role Switcher */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="text-teal font-body font-semibold text-xl md:text-2xl mb-6"
+          >
             <TypeAnimation
               sequence={[
-                "Ouma Godwin",
-                1000,
                 "Systems Engineer",
                 1000,
                 "Go Developer",
@@ -82,87 +95,123 @@ const HeroSection = () => {
                 1000,
                 "Smart Contract Integrator",
                 1000,
-                "Logical Thinker",
+                "Visual Storyteller",
                 1000,
-                "Language Designer",
+                "Community Builder",
                 1000,
               ]}
               wrapper="span"
               speed={50}
               repeat={Infinity}
-              className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-secondary-400 to-primary-500"
             />
-          </h1>
+          </motion.div>
 
-          <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl max-w-xl mx-auto lg:mx-0">
+          {/* Personal Statement */}
+          <motion.p 
+            className="text-bone font-body text-base leading-relaxed mb-8 max-w-[480px] mx-auto lg:mx-0"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
             Building elegant systems and interpreters with Go and Rust. Crafting efficient algorithms and exploring Web3 technologies with a focus on logical architecture and optimal performance.
-          </p>
+          </motion.p>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+          {/* CTA Buttons */}
+          <motion.div 
+            className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+          >
             <Link
-              href="/#contact"
-              className="px-6 py-3 inline-block w-full sm:w-fit rounded-full mr-3 bg-gradient-to-br from-primary-500 to-secondary-500 hover:from-primary-600 hover:to-secondary-600 text-white text-base shadow-md shadow-primary-500/20 transition-all duration-300"
+              href="#projects"
+              className="px-6 py-3 rounded-full bg-gradient-to-br from-ember to-ember2 hover:shadow-lg hover:shadow-ember/30 text-white font-body font-semibold transition-all duration-300 inline-flex items-center justify-center gap-2"
             >
-              Hire Me
+              See My Work <span>▸</span>
             </Link>
             <Link
-              href="/#projects"
-              className="px-6 py-3 inline-block w-full sm:w-fit rounded-full bg-transparent hover:bg-dark-accent text-white text-base border border-primary-500 hover:border-primary-400 transition-all duration-300"
+              href="/Ouma_Godwin_Resume.pdf"
+              target="_blank"
+              className="px-6 py-3 rounded-full border-2 border-gold hover:border-goldHi bg-transparent hover:bg-card text-bone font-body font-semibold transition-all duration-300"
             >
-              View Projects
+              Download 1-Pager
             </Link>
-          </div>
+          </motion.div>
 
-          {/* Social Media Links */}
-          <div className="mt-6 flex justify-center lg:justify-start">
-            <SocialLinks iconSize={5} className="justify-center lg:justify-start" />
-          </div>
-
-          {/* Element themed dots */}
-          <div className="hidden lg:flex mt-6 space-x-3">
-            <div className="w-3 h-3 rounded-full bg-earth"></div>
-            <div className="w-3 h-3 rounded-full bg-water"></div>
-            <div className="w-3 h-3 rounded-full bg-fire"></div>
-            <div className="w-3 h-3 rounded-full bg-air"></div>
-          </div>
+          {/* Identity Tags */}
+          <motion.div 
+            className="flex flex-wrap gap-2 justify-center lg:justify-start"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1 }}
+          >
+            {identityTags.map((tag) => (
+              <span 
+                key={tag} 
+                className="px-3 py-1 text-[10px] font-mono tracking-wider bg-surface border border-border text-bone rounded-full"
+              >
+                {tag}
+              </span>
+            ))}
+          </motion.div>
         </div>
 
-        {/* Right side - Image - KEEPING OVERALL APPEARANCE BUT SLIGHTLY REDUCED SIZE */}
+        {/* Right Column - 40% */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          className="col-span-1 lg:col-span-5 flex justify-center lg:justify-end"
+          className="lg:col-span-5 flex flex-col items-center order-1 lg:order-2"
         >
-          <div className="relative rounded-full bg-gradient-to-br from-primary-500/20 to-secondary-500/20 p-2 w-[250px] h-[250px] lg:w-[400px] lg:h-[400px]">
-            <div className="absolute inset-2 rounded-full bg-dark-accent flex items-center justify-center overflow-hidden">
-              <Image
-                src="/images/godwin.jpeg"
-                alt="Ouma Godwin"
-                width={400}
-                height={400}
-                className="w-full h-full object-cover object-center"
-                priority
-              />
-
-              {/* Decorative rings */}
-              <div className="absolute inset-0 border-4 border-primary-500/20 rounded-full"></div>
-              <div className="absolute inset-[15px] border-2 border-secondary-500/20 rounded-full"></div>
+          {/* Avatar with Gradient Ring */}
+          <div className="relative mb-6">
+            <div 
+              className="relative rounded-full p-[3px] w-[160px] h-[160px] md:w-[220px] md:h-[220px]"
+              style={{ background: 'linear-gradient(135deg, #D4A017, #E8521A, #0ABFA3)' }}
+            >
+              <div className="absolute inset-[3px] rounded-full bg-card flex items-center justify-center overflow-hidden">
+                <Image
+                  src="/images/godwin.jpeg"
+                  alt="Ouma Godwin"
+                  width={220}
+                  height={220}
+                  className="w-full h-full object-cover"
+                  priority
+                />
+              </div>
             </div>
+          </div>
 
-            {/* Animated circle pulse */}
-            <motion.div
-              className="absolute inset-0 rounded-full border-2 border-primary-500/40"
-              animate={{
-                scale: [1, 1.05, 1],
-                opacity: [0.7, 0.5, 0.7],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
+          {/* Stats */}
+          <div className="flex gap-4 mb-4">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="font-display font-bold text-2xl md:text-3xl gradient-text">
+                  {stat.value}
+                </div>
+                <div className="font-mono text-[10px] text-muted">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Social Icons */}
+          <div className="flex gap-4">
+            {[
+              { Icon: FaGithub, href: "https://github.com/oumaoumag", label: "GitHub" },
+              { Icon: FaLinkedin, href: "https://www.linkedin.com/in/ouma-ouma-a01716267/", label: "LinkedIn" },
+              { Icon: FaTwitter, href: "https://x.com/ouma_godwin1", label: "Twitter" },
+            ].map(({ Icon, href, label }) => (
+              <Link
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted hover:text-gold transition-colors duration-300"
+                aria-label={label}
+              >
+                <Icon className="w-5 h-5" />
+              </Link>
+            ))}
           </div>
         </motion.div>
       </div>
