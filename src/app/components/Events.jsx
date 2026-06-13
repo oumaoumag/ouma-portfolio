@@ -1,80 +1,233 @@
-import Image from 'next/image';
-import { Calendar, MapPin } from 'lucide-react';
+"use client";
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import { Calendar, MapPin } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const T = {
+  bg: "#0A0D08",
+  surface: "#111610",
+  card: "#181E13",
+  border: "#2A3320",
+  gold: "#D4A017",
+  goldHi: "#F5C842",
+  ember: "#E8521A",
+  ember2: "#FF8C42",
+  teal: "#0ABFA3",
+  green: "#00BD59",
+  bone: "#EDE7D9",
+  muted: "#8A9E7A",
+};
 
 const Events = () => {
-  const events = [
-    {
-      title: "Google I/O Extended Hackathon 2024",
-      role: "Participant",
-      topic: "Annual conference uniting Go enthusiasts for innovation, collaboration, and ecosystem progress across Africa.",
-      date: "October 2024",
-      location: "Lakhub, Kisumu",
-      image: "/images/events/hackathone.jpeg",
-    },
-    {
-      title: "Google Developer Groups(GDG) 2024",
-      role: "Participant",
-      topic: "Build with AI",
-      date: "June 2023",
-      location: "UON, Kisumu",
-      image: "/images/events/gdg-kisumu.jpeg"
-    },
-    {
-      title: "Kisumu Gophers 2024",
-      role: "Contributor",
-      topic: "API's",
-      date: "November 2024",
-      location: "Lakehub, Kisumu",
-      image: "/images/events/gophers-meetup.jpeg"
-    },
-    {
-      title: "Kenya National Artificial Intelligence Strategy Townhall",
-      role: "Group Session Moderator",
-      topic: "A public participation event to assist in the development of Kenya's National Articial Intelligence (AI) Strategy",
-      date: "May 2024",
-      location: "Lakehub, Kisumu",
-      image: "/images/events/ai-townhall.jpeg"
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+
+  useEffect(() => {
+    fetchEvents();
+  }, []);
+
+  const fetchEvents = async () => {
+    try {
+      const res = await fetch("/api/cms/speaking-events");
+      if (!res.ok) {
+        const errorText = await res.text();
+        console.error("API error:", res.status, errorText);
+        throw new Error(`API error: ${res.status}`);
+      }
+      const data = await res.json();
+      setEvents(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.error("Failed to fetch events:", error);
+      setEvents([]);
+    } finally {
+      setLoading(false);
     }
-  ];
+  };
+
+  const openEvent = (event) => {
+    console.log("Opening event:", event);
+    setSelectedEvent(event);
+  };
+
+  const closeEvent = () => {
+    setSelectedEvent(null);
+  };
+
+  if (loading) {
+    return (
+      <section className="py-8 px-4" id="events">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-display font-bold gradient-text mb-6 text-center">
+            Speaking &amp; Events
+          </h2>
+          <div className="text-center py-10">
+            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-gold border-r-transparent"></div>
+            <p className="mt-2 text-bone">Loading events...</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section className="py-8 px-4" id="events">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-6 text-center">Speaking & Events</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {events.map((event, index) => (
-            <div
-              key={index}
-              className="group relative overflow-hidden rounded-lg bg-[rgba(15,23,42,0.6)] backdrop-blur-sm border border-[rgba(120,120,180,0.2)] hover:border-blue-500/50 transition-all duration-300"
+    <>
+      <section className="py-8 px-4" id="events">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-display font-bold gradient-text mb-6 text-center">
+            Speaking &amp; Events
+          </h2>
+          {events.length === 0 ? (
+            <div className="text-center py-10">
+              <p className="text-muted">No events yet. Add some in the CMS!</p>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {events.map((event, index) => (
+                <motion.div
+                  key={event.id || index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="group relative overflow-hidden rounded-lg bg-card backdrop-blur-sm border border-border hover:border-ember/50 transition-all duration-300 cursor-pointer"
+                  style={{ borderTop: "3px solid #E8521A" }}
+                  onClick={() => openEvent(event)}
+                >
+                  <div className="h-40 overflow-hidden relative">
+                    {event.coverImage ? (
+                      <Image
+                        src={event.coverImage}
+                        alt={event.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-surface flex items-center justify-center">
+                        <span className="text-4xl">🎤</span>
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  </div>
+                  <div className="p-4">
+                    <div className="text-xs font-mono text-teal mb-1">{event.role}</div>
+                    <h3 className="text-lg font-bold text-bone mb-2 line-clamp-1">{event.title}</h3>
+                    <p className="text-sm text-muted mb-3 line-clamp-2">{event.topic}</p>
+                    <div className="flex flex-wrap gap-3 text-xs text-muted">
+                      {event.date && (
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-3 h-3" />
+                          {event.date}
+                        </span>
+                      )}
+                      {event.location && (
+                        <span className="flex items-center gap-1">
+                          <MapPin className="w-3 h-3" />
+                          {event.location}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-3 text-xs text-ember/70 flex items-center gap-1">
+                      <span>Click to read more →</span>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Event Detail Modal */}
+      <AnimatePresence>
+        {selectedEvent && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeEvent}
+              className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: "spring", damping: 30, stiffness: 300 }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4"
+              onClick={(e) => e.stopPropagation()}
             >
-              <div className="h-40 overflow-hidden relative">
-                <Image
-                  src={event.image}
-                  alt={event.title}
-                  fill
-                  className="object-contain group-hover:scale-105 transition-transform duration-300"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"
-                />
-              </div>
-              <div className="p-4">
-                <h3 className="text-base font-semibold mb-1 line-clamp-1">{event.title}</h3>
-                <p className="text-blue-400 text-sm mb-2 line-clamp-1">{event.role} - {event.topic}</p>
-                <div className="flex flex-wrap items-center gap-3 text-gray-400 text-xs">
-                  <div className="flex items-center gap-1">
-                    <Calendar className="w-3 h-3" />
-                    <span>{event.date}</span>
+              <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-card border border-border rounded-2xl">
+                {/* Header with Image */}
+                {selectedEvent.coverImage && (
+                  <div className="relative h-64 md:h-80">
+                    <Image
+                      src={selectedEvent.coverImage}
+                      alt={selectedEvent.title}
+                      fill
+                      className="object-cover"
+                      sizes="50vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <button
+                      onClick={closeEvent}
+                      className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm text-white hover:bg-black/70 transition-colors flex items-center justify-center"
+                      aria-label="Close"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <MapPin className="w-3 h-3" />
-                    <span>{event.location}</span>
+                )}
+
+                {/* Content */}
+                <div className="p-6 md:p-8">
+                  <div className="flex items-center gap-2 text-teal text-sm font-mono mb-2">
+                    {selectedEvent.role}
                   </div>
+                  <h3 className="text-2xl md:text-3xl font-display font-bold text-bone mb-4">
+                    {selectedEvent.title}
+                  </h3>
+
+                  <div className="flex flex-wrap gap-4 text-sm text-muted mb-6">
+                    {selectedEvent.date && (
+                      <span className="flex items-center gap-1">
+                        <Calendar className="w-4 h-4" />
+                        {selectedEvent.date}
+                      </span>
+                    )}
+                    {selectedEvent.location && (
+                      <span className="flex items-center gap-1">
+                        <MapPin className="w-4 h-4" />
+                        {selectedEvent.location}
+                      </span>
+                    )}
+                  </div>
+
+                  {selectedEvent.topic && (
+                    <div className="mb-6">
+                      <h4 className="text-sm font-semibold text-gold mb-2">Topic</h4>
+                      <p className="text-muted">{selectedEvent.topic}</p>
+                    </div>
+                  )}
+
+                  {selectedEvent.description && (
+                    <div>
+                      <h4 className="text-sm font-semibold text-gold mb-2">Details</h4>
+                      <div className="prose prose-invert max-w-none text-muted">
+                        <p>{selectedEvent.description}</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
