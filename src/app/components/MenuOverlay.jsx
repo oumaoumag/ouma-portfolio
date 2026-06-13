@@ -3,13 +3,11 @@ import NavLink from "./NavLink";
 
 const MenuOverlay = ({ links }) => {
   return (
-    <ul className="flex flex-col py-4 items-center">
+    <div className="flex flex-col py-8 px-6 space-y-6">
       {links.map((link, index) => (
-        <li key={index}>
-          <NavLink href={link.path} title={link.title} />
-        </li>
+        <NavLink key={index} href={link.path} title={link.title} />
       ))}
-    </ul>
+    </div>
   );
 };
 
