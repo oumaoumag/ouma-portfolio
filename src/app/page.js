@@ -8,81 +8,84 @@ import Events from "./components/Events";
 import SkillsSection from "./components/SkillsSection";
 import BlogsSection from "./components/BlogsSection";
 
-// Reusable divider components to reduce redundancy
-const GradientDivider = ({ color = "from-primary-300 via-primary-500 to-secondary-500" }) => (
-  <div className="w-full my-2 flex justify-center">
-    <div className={`w-1/3 h-0.5 bg-gradient-to-r ${color} rounded-full`}></div>
-  </div>
-);
-
-const ElementDivider = ({ elements = ["earth", "water", "fire", "air"] }) => (
-  <div className="w-full my-2 flex justify-center">
-    <div className="flex w-1/2 h-0.5 rounded-full overflow-hidden">
-      {elements.map((element, index) => (
-        <div key={index} className={`w-1/4 h-full bg-${element}`}></div>
-      ))}
-    </div>
-  </div>
+const KenteDivider = () => (
+  <div className="w-full h-1 bg-gradient-to-r from-gold via-ember via-teal to-green" />
 );
 
 export default function Home() {
   return (
-    <main className="relative flex min-h-screen flex-col">
-      {/* Modern background with gradient and mesh */}
-      <div className="fixed inset-0 -z-10 bg-[#030014] bg-gradient-to-b from-[#030014] via-[#05001E] to-[#0B0029]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_500px_at_50%_200px,#1C0056,transparent)]"></div>
-        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_800px_at_100%_20%,#0A4C82,transparent)]"></div>
-        <div className="absolute bottom-40 right-0 bg-[radial-gradient(circle_600px_at_0%_100%,#1E075F,transparent)]"></div>
+    <main className="relative">
+      {/* Fixed Kente stripe at very top */}
+      <div className="fixed top-0 left-0 right-0 h-2 z-50 bg-gradient-to-r from-gold via-ember via-teal to-green" />
+      
+      {/* Background layer */}
+      <div className="fixed inset-0 -z-10 bg-forest-night">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_500px_at_30%_40%,rgba(212,160,23,0.07),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_600px_at_80%_60%,rgba(10,191,163,0.05),transparent)]" />
       </div>
       
       <Navbar />
       
-      {/* Hero Section - Only component that keeps full height */}
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="container mx-auto px-4 lg:px-8">
+      {/* Hero - Full viewport height */}
+      <section className="min-h-screen flex items-center pt-16">
+        <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-[1200px]">
           <HeroSection />
         </div>
-      </div>
+      </section>
       
-      {/* About Section with Stats */}
-      <div className="container mx-auto px-4 lg:px-8 py-4">
-        <AboutSection />
-      </div>
+      <KenteDivider />
       
-      <ElementDivider elements={["earth", "water", "fire", "air"]} />
+      {/* About Section */}
+      <section className="py-20 md:py-20">
+        <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-[1200px]">
+          <AboutSection />
+        </div>
+      </section>
       
-      {/* Skills Section with Progress Bars */}
-      <div className="container mx-auto px-4 lg:px-8">
-        <SkillsSection />
-      </div>
+      <KenteDivider />
       
-      <GradientDivider />
+      {/* Skills Section */}
+      <section className="py-20 md:py-20">
+        <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-[1200px]">
+          <SkillsSection />
+        </div>
+      </section>
       
-      {/* Events/Experience Section */}
-      <div className="container mx-auto px-4 lg:px-8 py-4">
-        <Events />
-      </div>
+      <KenteDivider />
       
-      <ElementDivider elements={["air", "fire", "water", "earth"]} />
+      {/* Work & Experience */}
+      <section className="py-20 md:py-20">
+        <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-[1200px]">
+          <Events />
+        </div>
+      </section>
       
-      {/* Featured Projects Section */}
-      <div className="container mx-auto px-4 lg:px-8 py-4">
-        <ProjectsSection />
-      </div>
+      <KenteDivider />
       
-      <GradientDivider color="from-secondary-500 via-primary-500 to-secondary-500" />
+      {/* Projects */}
+      <section className="py-20 md:py-20">
+        <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-[1200px]">
+          <ProjectsSection />
+        </div>
+      </section>
       
-      {/* Blog Section */}
-      <div className="container mx-auto px-4 lg:px-8 py-4">
-        <BlogsSection />
-      </div>
+      <KenteDivider />
       
-      <ElementDivider elements={["fire", "earth", "air", "water"]} />
+      {/* Media & Writing */}
+      <section className="py-20 md:py-20">
+        <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-[1200px]">
+          <BlogsSection />
+        </div>
+      </section>
       
-      {/* Contact Section */}
-      <div className="container mx-auto px-4 lg:px-8 py-4">
-        <EmailSection />
-      </div>
+      <KenteDivider />
+      
+      {/* Contact */}
+      <section className="py-20 md:py-20">
+        <div className="container mx-auto px-6 md:px-8 lg:px-12 max-w-[1200px]">
+          <EmailSection />
+        </div>
+      </section>
       
       <Footer />
     </main>
