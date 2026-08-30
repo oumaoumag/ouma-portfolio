@@ -1,0 +1,67 @@
+{
+  "section": {
+    "eyebrow": "ABOUT ME",
+    "title": "Who I Am"
+  },
+  "introduction": "I'm a creative technologist working across software engineering, film production, photography, institutional design, and Pan-African community building.",
+  "philosophy": "My practice sits at the intersection of technology and culture. I build systems, institutions, and stories designed to last.",
+  "cv": "/Ouma_Godwin_Resume.pdf",
+  "stats": [
+    { "value": "4+", "label": "Years Experience" },
+    { "value": "20+", "label": "Projects" },
+    { "value": "3", "label": "Ventures" },
+    { "value": "4", "label": "Countries" }
+  ],
+  "capabilities": {
+    "Creative Practice": [
+      "Art Direction",
+      "Cinematography",
+      "Photography",
+      "Visual Storytelling",
+      "Production Design"
+    ],
+    "Technology": [
+      "Go",
+      "Rust",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "Docker",
+      "Solidity"
+    ],
+    "Creative Technology": [
+      "AI Image Generation",
+      "Creative Coding",
+      "Web3",
+      "Digital Experiences"
+    ],
+    "Institutional & Community": [
+      "Organizational Design",
+      "Pan-African Community Building",
+      "Event Production",
+      "Curriculum Development",
+      "Civic Technology"
+    ]
+  },
+  "expertise": [
+    {
+      "title": "Web Technologies",
+      "desc": "Building responsive web applications using React, Next.js, and various front-end frameworks. Experience building DApps and integrating Web3 technologies."
+    },
+    {
+      "title": "Systems Programming",
+      "desc": "Proficient in Go and Rust for building efficient and concurrent systems, with a focus on performance optimization and memory safety."
+    },
+    {
+      "title": "Film & Visual Media",
+      "desc": "Cinematography, direction, and production design for documentary and narrative film. Currently producing Paradigm of Liberation."
+    },
+    {
+      "title": "Institutional Design",
+      "desc": "Founding and building Pan-African institutions — GreenLedger, Aten Studios KE, and Build Afrika Initiative."
+    }
+  ]
+}

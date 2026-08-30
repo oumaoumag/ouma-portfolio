@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
 import { motion } from "framer-motion";
@@ -16,23 +16,39 @@ const AdinkraGlyph = ({ size = 60, opacity = 0.08, color = "#D4A017" }) => (
   </svg>
 );
 
-const HeroSection = () => {
-  const glyphPositions = [
-    { size: 70, top: "8%", left: "4%", opacity: 0.06, color: "#D4A017" },
-    { size: 45, top: "15%", left: "22%", opacity: 0.05, color: "#0ABFA3" },
-    { size: 85, top: "55%", left: "8%", opacity: 0.08, color: "#E8521A" },
-    { size: 55, top: "20%", right: "5%", opacity: 0.06, color: "#D4A017" },
-    { size: 65, top: "65%", right: "10%", opacity: 0.07, color: "#0ABFA3" },
-    { size: 40, top: "80%", left: "45%", opacity: 0.05, color: "#E8521A" },
-  ];
+const glyphPositions = [
+  { size: 70, top: "8%", left: "4%", opacity: 0.06, color: "#D4A017" },
+  { size: 45, top: "15%", left: "22%", opacity: 0.05, color: "#0ABFA3" },
+  { size: 85, top: "55%", left: "8%", opacity: 0.08, color: "#E8521A" },
+  { size: 55, top: "20%", right: "5%", opacity: 0.06, color: "#D4A017" },
+  { size: 65, top: "65%", right: "10%", opacity: 0.07, color: "#0ABFA3" },
+  { size: 40, top: "80%", left: "45%", opacity: 0.05, color: "#E8521A" },
+];
 
-  const identityTags = ["Dev", "Web3", "Writer", "Activist", "Founder", "Photographer", "Builder"];
-  
-  const stats = [
-    { value: "50+", label: "Projects" },
-    { value: "5+", label: "Years" },
-    { value: "8", label: "Communities" },
-  ];
+const socialIcons = {
+  github: FaGithub,
+  linkedin: FaLinkedin,
+  twitter: FaTwitter,
+};
+
+const HeroSection = () => {
+  const [homepage, setHomepage] = useState(null);
+  const [site, setSite] = useState(null);
+
+  useEffect(() => {
+    Promise.all([
+      fetch("/api/cms/content/homepage").then((r) => r.json()),
+      fetch("/api/cms/content/site").then((r) => r.json()),
+    ]).then(([homepageData, siteData]) => {
+      setHomepage(homepageData);
+      setSite(siteData);
+    }).catch(console.error);
+  }, []);
+
+  if (!homepage || !site) return null;
+
+  const { hero, stats } = homepage;
+  const { social, identity } = site;
 
   return (
     <section className="relative w-full">
@@ -55,27 +71,30 @@ const HeroSection = () => {
         {/* Left Column - 60% */}
         <div className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
           {/* Eyebrow */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="flex items-center justify-center lg:justify-start gap-2 mb-4"
           >
             <div className="w-6 h-0.5 bg-gradient-to-r from-gold to-teal" />
-            <span className="font-mono text-[11px] tracking-widest text-teal uppercase">Nairobi, Kenya · he/him</span>
+            <span className="font-mono text-[11px] tracking-widest text-teal uppercase">
+              {hero.eyebrow}
+            </span>
             <div className="w-6 h-0.5 bg-gradient-to-r from-teal to-gold" />
           </motion.div>
 
           {/* Hero Name */}
-          <motion.h1 
+          <motion.h1
             className="font-display font-black mb-6 leading-[0.95]"
             style={{ fontSize: "clamp(40px, 7vw, 80px)" }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <span className="gradient-text block">Ouma</span>
-            <span className="gradient-text block">Godwin</span>
+            {hero.name.split(" ").map((word) => (
+              <span key={word} className="gradient-text block">{word}</span>
+            ))}
           </motion.h1>
 
           {/* Role Switcher */}
@@ -87,18 +106,16 @@ const HeroSection = () => {
           >
             <TypeAnimation
               sequence={[
-                "Systems Engineer",
-                1000,
-                "Go Developer",
-                1000,
-                "Web Developer",
-                1000,
-                "Smart Contract Integrator",
-                1000,
-                "Visual Storyteller",
-                1000,
-                "Community Builder",
-                1000,
+                "Founder", 1000,
+                "Creative Technologist", 1000,
+                "Systems Engineer", 1000,
+                "Software Developer", 1000,
+                "Film Maker", 1000,
+                "Art Director", 1000,
+                "Web3 Enthusiast", 1000,
+                "Photographer", 1000,
+                "Writer", 1000,
+                "Community Builder", 1000,
               ]}
               wrapper="span"
               speed={50}
@@ -106,48 +123,48 @@ const HeroSection = () => {
             />
           </motion.div>
 
-          {/* Personal Statement */}
-          <motion.p 
+          {/* Description */}
+          <motion.p
             className="text-bone font-body text-base leading-relaxed mb-8 max-w-[480px] mx-auto lg:mx-0"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
-            Building elegant systems and interpreters with Go and Rust. Crafting efficient algorithms and exploring Web3 technologies with a focus on logical architecture and optimal performance.
+            {hero.description}
           </motion.p>
 
           {/* CTA Buttons */}
-          <motion.div 
+          <motion.div
             className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-6"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.8 }}
           >
             <Link
-              href="#projects"
+              href={hero.primaryCta.href}
               className="px-6 py-3 rounded-full bg-gradient-to-br from-ember to-ember2 hover:shadow-lg hover:shadow-ember/30 text-white font-body font-semibold transition-all duration-300 inline-flex items-center justify-center gap-2"
             >
-              See My Work <span>▸</span>
+              {hero.primaryCta.label} <span>▸</span>
             </Link>
             <Link
-              href="/Ouma_Godwin_Resume.pdf"
+              href={hero.secondaryCta.href}
               target="_blank"
               className="px-6 py-3 rounded-full border-2 border-gold hover:border-goldHi bg-transparent hover:bg-card text-bone font-body font-semibold transition-all duration-300"
             >
-              Download 1-Pager
+              {hero.secondaryCta.label}
             </Link>
           </motion.div>
 
           {/* Identity Tags */}
-          <motion.div 
+          <motion.div
             className="flex flex-wrap gap-2 justify-center lg:justify-start"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1 }}
           >
-            {identityTags.map((tag) => (
-              <span 
-                key={tag} 
+            {hero.identityTags.map((tag) => (
+              <span
+                key={tag}
                 className="px-3 py-1 text-[10px] font-mono tracking-wider bg-surface border border-border text-bone rounded-full"
               >
                 {tag}
@@ -165,14 +182,14 @@ const HeroSection = () => {
         >
           {/* Avatar with Gradient Ring */}
           <div className="relative mb-6">
-            <div 
+            <div
               className="relative rounded-full p-[3px] w-[160px] h-[160px] md:w-[220px] md:h-[220px]"
-              style={{ background: 'linear-gradient(135deg, #D4A017, #E8521A, #0ABFA3)' }}
+              style={{ background: "linear-gradient(135deg, #D4A017, #E8521A, #0ABFA3)" }}
             >
               <div className="absolute inset-[3px] rounded-full bg-card flex items-center justify-center overflow-hidden">
                 <Image
-                  src="/images/godwin.jpeg"
-                  alt="Ouma Godwin"
+                  src={hero.image}
+                  alt={hero.name}
                   width={220}
                   height={220}
                   className="w-full h-full object-cover"
@@ -196,22 +213,22 @@ const HeroSection = () => {
 
           {/* Social Icons */}
           <div className="flex gap-4">
-            {[
-              { Icon: FaGithub, href: "https://github.com/oumaoumag", label: "GitHub" },
-              { Icon: FaLinkedin, href: "https://www.linkedin.com/in/ouma-ouma-a01716267/", label: "LinkedIn" },
-              { Icon: FaTwitter, href: "https://x.com/ouma_godwin1", label: "Twitter" },
-            ].map(({ Icon, href, label }) => (
-              <Link
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted hover:text-gold transition-colors duration-300"
-                aria-label={label}
-              >
-                <Icon className="w-5 h-5" />
-              </Link>
-            ))}
+            {Object.entries(social).map(([platform, href]) => {
+              const Icon = socialIcons[platform];
+              if (!Icon) return null;
+              return (
+                <Link
+                  key={platform}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted hover:text-gold transition-colors duration-300"
+                  aria-label={platform}
+                >
+                  <Icon className="w-5 h-5" />
+                </Link>
+              );
+            })}
           </div>
         </motion.div>
       </div>
