@@ -114,6 +114,9 @@ const ProjectsSection = () => {
                   else if (album) openAlbum(project);
                 }}
               >
+                {project.category === "Technology" && project.slug ? (
+                  <Link href={`/work/${project.slug}`} className="absolute inset-0 z-10" aria-label={project.title} />
+                ) : null}
                 {/* Thumbnail */}
                 {video && !cover ? (
                   <div className="h-44 bg-surface flex items-center justify-center">
@@ -158,12 +161,17 @@ const ProjectsSection = () => {
                       ))}
                     </div>
                   )}
-                  <div className="flex gap-3">
-                    {project.githubUrl && (
-                      <Link href={project.githubUrl} target="_blank" onClick={(e) => e.stopPropagation()} className="text-xs text-gold hover:text-goldHi">GitHub ↗</Link>
-                    )}
-                    {project.liveUrl && (
-                      <Link href={project.liveUrl} target="_blank" onClick={(e) => e.stopPropagation()} className="text-xs text-gold hover:text-goldHi">Live ↗</Link>
+                  <div className="flex gap-3 items-center justify-between">
+                    <div className="flex gap-3">
+                      {project.githubUrl && (
+                        <Link href={project.githubUrl} target="_blank" onClick={(e) => e.stopPropagation()} className="text-xs text-gold hover:text-goldHi relative z-20">GitHub ↗</Link>
+                      )}
+                      {project.liveUrl && (
+                        <Link href={project.liveUrl} target="_blank" onClick={(e) => e.stopPropagation()} className="text-xs text-gold hover:text-goldHi relative z-20">Live ↗</Link>
+                      )}
+                    </div>
+                    {project.category === "Technology" && project.slug && (
+                      <span className="text-xs text-teal font-mono">Case Study →</span>
                     )}
                   </div>
                 </div>
