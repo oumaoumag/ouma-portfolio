@@ -3,12 +3,40 @@
     "eyebrow": "KISUMU, KENYA · WORKING ACROSS AFRICA",
     "name": "Ouma Godwin",
     "title": "Pan-African Founder · Creative Technologist · Filmmaker",
-    "description": "I build technology, stories, and institutions at the intersection of African culture and creative innovation.",
+    "description": "I build technology, stories, and institutions at the intersection of African culture and creative innovation.\n\nI walk with a vision to build revolutionary knowledge system in our society.",
     "location": "Kisumu, Kenya · Working across Africa",
-    "primaryCta": { "label": "View My Work", "href": "#projects" },
-    "secondaryCta": { "label": "Download CV", "href": "/Ouma_Godwin_Resume.pdf" },
+    "primaryCta": {
+      "label": "View My Work",
+      "href": "#projects"
+    },
+    "secondaryCta": {
+      "label": "Download CV",
+      "href": "/Ouma_Godwin_Resume.pdf"
+    },
     "image": "/images/godwin.jpeg",
-    "identityTags": ["Founder", "Creative Technologist", "Filmmaker", "Art Director", "Web3", "Photographer", "Writer", "Builder"]
+    "identityTags": [
+      "Technical Trainer",
+      "Founder",
+      "Creative Technologist",
+      "Filmmaker",
+      "Art Director",
+      "Web3",
+      "Photographer",
+      "Writer",
+      "Builder"
+    ],
+    "roles": [
+      "Pan-African Founder",
+      "Creative Technologist",
+      "Filmmaker",
+      "Systems Engineer",
+      "Art Director",
+      "Web3 Builder",
+      "Photographer",
+      "Writer",
+      "Community Builder",
+      "Technical Trainer"
+    ]
   },
   "stats": [
     { "value": "3", "label": "Ventures Founded" },

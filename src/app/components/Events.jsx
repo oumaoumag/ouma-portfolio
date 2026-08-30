@@ -30,14 +30,13 @@ const Events = () => {
 
   const fetchEvents = async () => {
     try {
-      const res = await fetch("/api/cms/speaking-events");
-      if (!res.ok) {
-        const errorText = await res.text();
-        console.error("API error:", res.status, errorText);
-        throw new Error(`API error: ${res.status}`);
-      }
+      const res = await fetch("/api/cms/content/projects");
+      if (!res.ok) throw new Error(`API error: ${res.status}`);
       const data = await res.json();
-      setEvents(Array.isArray(data) ? data : []);
+      const events = Array.isArray(data)
+        ? data.filter((p) => p.published && p.category === "Community")
+        : [];
+      setEvents(events);
     } catch (error) {
       console.error("Failed to fetch events:", error);
       setEvents([]);
@@ -60,7 +59,7 @@ const Events = () => {
       <section className="py-8 px-4" id="events">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-display font-bold gradient-text mb-6 text-center">
-            Speaking &amp; Events
+            Speaking, Events &amp; Community
           </h2>
           <div className="text-center py-10">
             <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-gold border-r-transparent"></div>
@@ -76,7 +75,7 @@ const Events = () => {
       <section className="py-8 px-4" id="events">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-display font-bold gradient-text mb-6 text-center">
-            Speaking &amp; Events
+            Speaking, Events &amp; Community
           </h2>
           {events.length === 0 ? (
             <div className="text-center py-10">
@@ -95,9 +94,9 @@ const Events = () => {
                   onClick={() => openEvent(event)}
                 >
                   <div className="h-40 overflow-hidden relative">
-                    {event.coverImage ? (
+                    {event.coverImage?.[0] ? (
                       <Image
-                        src={event.coverImage}
+                        src={event.coverImage[0]}
                         alt={event.title}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -160,10 +159,10 @@ const Events = () => {
             >
               <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-card border border-border rounded-2xl">
                 {/* Header with Image */}
-                {selectedEvent.coverImage && (
+                {selectedEvent.coverImage?.[0] && (
                   <div className="relative h-64 md:h-80">
                     <Image
-                      src={selectedEvent.coverImage}
+                      src={selectedEvent.coverImage[0]}
                       alt={selectedEvent.title}
                       fill
                       className="object-cover"

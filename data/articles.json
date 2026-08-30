@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Building a Multi-Section Page for a Game Interface",
+    "description": "Learn how to create a captivating multi-section game interface using HTML and CSS, with a focus on layout organization and visual hierarchy.",
+    "tags": ["HTML", "CSS", "Game Dev", "Web Design"],
+    "date": "May 3, 2023",
+    "url": "https://dev.to/ouma_ouma/building-a-multi-section-page-for-a-game-interface-3l3k",
+    "readTime": "4 min read",
+    "element": "fire",
+    "published": true,
+    "featured": false
+  },
+  {
+    "id": 2,
+    "title": "Advanced HTML for Game Development: Crafting a Single-Page Game Interface Wireframe",
+    "description": "Explore advanced HTML techniques for building complex game interfaces, including structured layouts and semantic markup for game components.",
+    "tags": ["HTML", "Game Dev", "UI Design"],
+    "date": "Apr 27, 2023",
+    "url": "https://dev.to/ouma_ouma/advanced-html-for-game-development-crafting-a-single-page-game-interface-wireframe-3mfb",
+    "readTime": "5 min read",
+    "element": "earth",
+    "published": true,
+    "featured": false
+  },
+  {
+    "id": 3,
+    "title": "Introduction to Forms-Building Interactive Web Pages",
+    "description": "A comprehensive guide to creating interactive web forms, covering input types, validation techniques, and user experience best practices.",
+    "tags": ["HTML", "Forms", "Web Dev"],
+    "date": "Apr 13, 2023",
+    "url": "https://dev.to/ouma_ouma/introduction-to-forms-building-interactive-web-pages-34ke",
+    "readTime": "4 min read",
+    "element": "water",
+    "published": true,
+    "featured": false
+  },
+  {
+    "id": 4,
+    "title": "Embracing HTML Structure & Semantics",
+    "description": "Discover the importance of semantic HTML and proper document structure for building accessible, maintainable, and SEO-friendly websites.",
+    "tags": ["HTML", "Semantics", "Web Dev"],
+    "date": "Apr 6, 2023",
+    "url": "https://dev.to/ouma_ouma/embracing-html-structure-semantics-41kf",
+    "readTime": "3 min read",
+    "element": "air",
+    "published": true,
+    "featured": false
+  },
+  {
+    "id": 5,
+    "title": "HTML Basics: A Beginner's Guide",
+    "description": "An introductory guide to HTML fundamentals, covering essential tags, attributes, and concepts for newcomers to web development.",
+    "tags": ["HTML", "Beginners", "Web Dev"],
+    "date": "Mar 30, 2023",
+    "url": "https://dev.to/ouma_ouma/html-basics-a-beginners-guide-2fb6",
+    "readTime": "5 min read",
+    "element": "earth",
+    "published": true,
+    "featured": false
+  },
+  {
+    "id": 6,
+    "title": "Getting Started with Blockchain: A Guide for Beginners",
+    "description": "A comprehensive introduction to blockchain technology, covering core concepts, applications, and first steps for developers interested in Web3.",
+    "tags": ["Blockchain", "Web3", "Beginners"],
+    "date": "Mar 23, 2023",
+    "url": "https://dev.to/ouma_ouma/getting-started-with-blockchain-a-guide-for-beginners-18n4",
+    "readTime": "6 min read",
+    "element": "fire",
+    "published": true,
+    "featured": false
+  }
+]

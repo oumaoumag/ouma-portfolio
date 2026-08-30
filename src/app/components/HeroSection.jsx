@@ -86,7 +86,7 @@ const HeroSection = () => {
 
           {/* Hero Name */}
           <motion.h1
-            className="font-display font-black mb-6 leading-[0.95]"
+            className="font-display font-black mb-3 leading-[0.95]"
             style={{ fontSize: "clamp(40px, 7vw, 80px)" }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -97,7 +97,17 @@ const HeroSection = () => {
             ))}
           </motion.h1>
 
-          {/* Role Switcher */}
+          {/* Static Subtitle */}
+          <motion.p
+            className="font-body text-bone/70 text-sm md:text-base tracking-wide mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
+            {hero.title}
+          </motion.p>
+
+          {/* Role Switcher — driven by hero.roles */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -105,18 +115,7 @@ const HeroSection = () => {
             className="text-teal font-body font-semibold text-xl md:text-2xl mb-6"
           >
             <TypeAnimation
-              sequence={[
-                "Founder", 1000,
-                "Creative Technologist", 1000,
-                "Systems Engineer", 1000,
-                "Software Developer", 1000,
-                "Film Maker", 1000,
-                "Art Director", 1000,
-                "Web3 Enthusiast", 1000,
-                "Photographer", 1000,
-                "Writer", 1000,
-                "Community Builder", 1000,
-              ]}
+              sequence={hero.roles.flatMap((role) => [role, 1000])}
               wrapper="span"
               speed={50}
               repeat={Infinity}

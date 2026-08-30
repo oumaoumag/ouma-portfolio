@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { writeFileSync } from "fs";
+import { writeFileSync, mkdirSync } from "fs";
 import { join } from "path";
 
 function checkAuth(req) {
   const password = req.headers.get("x-admin-password");
-  return password === process.env.ADMIN_PASSWORD || password === "admin123";
+  return password === process.env.ADMIN_PASSWORD;
 }
 
 export async function POST(req) {
@@ -30,8 +30,9 @@ export async function POST(req) {
       const buffer = Buffer.from(bytes);
 
       const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "")}`;
-      const filePath = join(process.cwd(), "public", "images", section, filename);
-
+      const dir = join(process.cwd(), "public", "images", section);
+      mkdirSync(dir, { recursive: true });
+      const filePath = join(dir, filename);
       writeFileSync(filePath, buffer);
       uploadedPaths.push(`/images/${section}/${filename}`);
     }
