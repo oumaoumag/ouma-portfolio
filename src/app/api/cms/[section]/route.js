@@ -1,20 +1,16 @@
 import { NextResponse } from "next/server";
-import { readFileSync, writeFileSync } from "fs";
+import { readFileSync, writeFileSync, existsSync } from "fs";
 import { join } from "path";
 
 const DATA_DIR = join(process.cwd(), "data");
 
 const VALID_SECTIONS = [
-  "dev-projects",
-  "web3-projects",
-  "writer-articles",
-  "activist-campaigns",
-  "founder-ventures",
-  "photographer-albums",
-  "builder-projects",
-  "communities",
-  "posters",
-  "speaking-events",
+  "site",
+  "homepage",
+  "about",
+  "about",
+  "navigation",
+  "contact",
 ];
 
 function checkAuth(req) {
