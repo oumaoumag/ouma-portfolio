@@ -48,7 +48,9 @@
       { "name": "Docker", "level": 85 },
       { "name": "Kubernetes", "level": 75 },
       { "name": "Git", "level": 90 },
-      { "name": "GitHub", "level": 90 }
+      { "name": "GitHub", "level": 90 },
+      { "name": "AWS", "level": 75 },
+      { "name": "Vercel", "level": 85 }
     ]
   },
   {
@@ -56,9 +58,7 @@
     "title": "Web3 & Blockchain",
     "skills": [
       { "name": "Solidity Dev", "level": 78 },
-      { "name": "Smart Contracts", "level": 75 },
-      { "name": "AWS", "level": 75 },
-      { "name": "Vercel", "level": 85 }
+      { "name": "Smart Contracts", "level": 75 }
     ]
   }
 ]
