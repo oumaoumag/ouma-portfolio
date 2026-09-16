@@ -8,11 +8,22 @@ const VALID_SECTIONS = [
   "site",
   "homepage",
   "about",
+  "speaking-events",
   "navigation",
   "contact",
   "projects",
   "articles",
   "skills",
+  "articles",
+  "activist-campaigns",
+  "web3-projects",
+"communities",
+"founder-ventures",
+"photographer-albums",
+"posters",
+"site",
+"writer-articles",
+"dev-projects",
 ];
 
 function checkAuth(req) {
